@@ -1,0 +1,62 @@
+services:
+  mongodb:
+    image: mongo:7
+    container_name: timeseries-mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - timeseries-network
+    healthcheck:
+      test: [ "CMD", "mongosh", "--eval", "db.adminCommand('ping')" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  listener:
+    build: ./listener
+    container_name: timeseries-listener
+    ports:
+      - "4000:4000"
+    environment:
+      - PORT=4000
+      - MONGODB_URI=mongodb://mongodb:27017/timeseries
+      - ENCRYPTION_KEY=${ENCRYPTION_KEY:-supersecretkey12345678901234567890}
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    networks:
+      - timeseries-network
+    restart: unless-stopped
+
+  emitter:
+    build: ./emitter
+    container_name: timeseries-emitter
+    environment:
+      - LISTENER_URL=http://listener:4000
+      - ENCRYPTION_KEY=${ENCRYPTION_KEY:-supersecretkey12345678901234567890}
+    depends_on:
+      - listener
+    networks:
+      - timeseries-network
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: timeseries-frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - listener
+    networks:
+      - timeseries-network
+    restart: unless-stopped
+
+volumes:
+  mongodb_data:
+
+
+networks:
+  timeseries-network:
+    driver: bridge

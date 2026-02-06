@@ -1,0 +1,444 @@
+/* ============================================
+   SPOTIFY THEME - Encrypted Timeseries
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
+
+:root {
+  /* Spotify Colors */
+  --spotify-black: #121212;
+  --spotify-dark: #181818;
+  --spotify-card: #282828;
+  --spotify-hover: #333333;
+  --spotify-green: #1DB954;
+  --spotify-green-hover: #1ed760;
+  --spotify-white: #FFFFFF;
+  --spotify-gray: #B3B3B3;
+  --spotify-light-gray: #535353;
+
+  /* Functional Colors */
+  --success: #1DB954;
+  --error: #FF4B4B;
+  --warning: #F59B23;
+
+  --border-radius: 8px;
+  --border-radius-lg: 12px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--spotify-black);
+  color: var(--spotify-white);
+  min-height: 100vh;
+  line-height: 1.5;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.app {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2rem;
+  animation: fadeIn 0.4s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* ============================================
+   HEADER
+   ============================================ */
+.header {
+  text-align: center;
+  margin-bottom: 2rem;
+  padding: 2.5rem 2rem;
+  background: var(--spotify-dark);
+  border-radius: var(--border-radius-lg);
+}
+
+.header h1 {
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: var(--spotify-white);
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.5px;
+}
+
+.header p {
+  color: var(--spotify-gray);
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+/* Connection Status - Spotify Pill Style */
+.connection-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 500px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 1.5rem;
+  transition: all 0.2s ease;
+}
+
+.connection-status.connected {
+  background: var(--spotify-green);
+  color: var(--spotify-black);
+}
+
+.connection-status.disconnected {
+  background: var(--spotify-card);
+  color: var(--spotify-gray);
+  border: 1px solid var(--spotify-light-gray);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.status-dot.connected {
+  background: var(--spotify-black);
+  animation: pulse 1.5s infinite;
+}
+
+.status-dot.disconnected {
+  background: var(--error);
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.7;
+    transform: scale(0.9);
+  }
+}
+
+/* ============================================
+   STATS GRID - Spotify Card Style
+   ============================================ */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+@media (max-width: 900px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 500px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.stat-card {
+  background: var(--spotify-card);
+  padding: 1.5rem;
+  border-radius: var(--border-radius);
+  text-align: left;
+  transition: background 0.3s ease;
+  cursor: default;
+}
+
+.stat-card:hover {
+  background: var(--spotify-hover);
+}
+
+.stat-label {
+  font-size: 0.7rem;
+  color: var(--spotify-gray);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+.stat-value {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--spotify-white);
+}
+
+.stat-card.primary .stat-value,
+.stat-card.success .stat-value {
+  color: var(--spotify-green);
+}
+
+.stat-card.accent .stat-value {
+  color: var(--error);
+}
+
+/* ============================================
+   SUCCESS RATE - Spotify Progress Bar
+   ============================================ */
+.success-rate-container {
+  margin-bottom: 1.5rem;
+  background: var(--spotify-card);
+  padding: 1.5rem;
+  border-radius: var(--border-radius);
+}
+
+.success-rate-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.success-rate-header h3 {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  font-weight: 700;
+  color: var(--spotify-gray);
+}
+
+.success-rate-value {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--spotify-green);
+}
+
+.progress-bar {
+  height: 6px;
+  background: var(--spotify-light-gray);
+  border-radius: 500px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--spotify-green);
+  border-radius: 500px;
+  transition: width 0.5s ease;
+}
+
+/* ============================================
+   RECORDS SECTION - Spotify Playlist Style
+   ============================================ */
+.records-section {
+  background: var(--spotify-dark);
+  border-radius: var(--border-radius-lg);
+  overflow: hidden;
+}
+
+.records-header {
+  padding: 1.5rem 1.5rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.records-header h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--spotify-white);
+}
+
+.live-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--spotify-green);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--spotify-green);
+  border-radius: 50%;
+  animation: livePulse 1s infinite;
+}
+
+@keyframes livePulse {
+
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(29, 185, 84, 0.7);
+  }
+
+  50% {
+    box-shadow: 0 0 0 6px rgba(29, 185, 84, 0);
+  }
+}
+
+/* Records Table - Spotify Tracklist Style */
+.records-container {
+  max-height: 450px;
+  overflow-y: auto;
+}
+
+.records-container::-webkit-scrollbar {
+  width: 8px;
+}
+
+.records-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.records-container::-webkit-scrollbar-thumb {
+  background: var(--spotify-light-gray);
+  border-radius: 4px;
+}
+
+.records-container::-webkit-scrollbar-thumb:hover {
+  background: var(--spotify-gray);
+}
+
+.records-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.records-table th {
+  padding: 0.75rem 1.5rem;
+  text-align: left;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--spotify-gray);
+  border-bottom: 1px solid var(--spotify-card);
+  position: sticky;
+  top: 0;
+  background: var(--spotify-dark);
+}
+
+.records-table td {
+  padding: 1rem 1.5rem;
+  text-align: left;
+  font-size: 0.9rem;
+  color: var(--spotify-white);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.records-table tbody tr {
+  transition: background 0.2s ease;
+}
+
+.records-table tbody tr:hover {
+  background: var(--spotify-card);
+}
+
+.records-table tbody tr.new-record {
+  animation: newRowHighlight 2s ease;
+}
+
+@keyframes newRowHighlight {
+  0% {
+    background: rgba(29, 185, 84, 0.3);
+  }
+
+  100% {
+    background: transparent;
+  }
+}
+
+/* Badges - Spotify Chip Style */
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 500px;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.badge-origin {
+  background: rgba(29, 185, 84, 0.15);
+  color: var(--spotify-green);
+}
+
+.badge-destination {
+  background: rgba(255, 75, 75, 0.15);
+  color: #FF6B6B;
+}
+
+/* ============================================
+   EMPTY STATE
+   ============================================ */
+.empty-state {
+  padding: 4rem 2rem;
+  text-align: center;
+  color: var(--spotify-gray);
+}
+
+.empty-state svg {
+  width: 64px;
+  height: 64px;
+  margin-bottom: 1.5rem;
+  opacity: 0.4;
+  stroke: var(--spotify-gray);
+}
+
+.empty-state h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: var(--spotify-white);
+}
+
+.empty-state p {
+  font-size: 0.875rem;
+  color: var(--spotify-gray);
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 768px) {
+  .app {
+    padding: 1rem;
+  }
+
+  .header h1 {
+    font-size: 1.75rem;
+  }
+
+  .stat-value {
+    font-size: 2rem;
+  }
+
+  .records-table th,
+  .records-table td {
+    padding: 0.75rem 1rem;
+  }
+
+  .records-header h2 {
+    font-size: 1.2rem;
+  }
+}
