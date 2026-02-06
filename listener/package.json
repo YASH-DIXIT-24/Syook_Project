@@ -1,0 +1,20 @@
+{
+    "name": "listener",
+    "version": "1.0.0",
+    "description": "Encrypted data stream listener service",
+    "main": "src/index.js",
+    "scripts": {
+        "start": "node src/index.js",
+        "dev": "node --watch src/index.js",
+        "test": "jest"
+    },
+    "dependencies": {
+        "cors": "^2.8.5",
+        "express": "^4.18.2",
+        "mongoose": "^8.1.0",
+        "socket.io": "^4.7.4"
+    },
+    "devDependencies": {
+        "jest": "^29.7.0"
+    }
+}
